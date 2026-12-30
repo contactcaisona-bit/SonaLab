@@ -3195,7 +3195,7 @@ if(s0&&ls("sonalab.manter")!==s0&&viva!==s0){sair();p0=null}
 function retomar(){if(p0&&TIPOS[p0.tipoUtilizador]&&p0.nome){E.perfil=p0;E.tipoUtilizador=p0.tipoUtilizador;entrar()}refresh()}
 /* sessão guardada: com dois passos activos, pede sempre o código ao abrir a app */
 var s1=ls(LS_S),c1=s1&&contas()[s1];SonaDoisPassos.rotulo(c1);
-if(c1&&c1.totp){refresh();SonaDoisPassos.pedir(contaDe(s1),retomar,function(){sair();p0=null;refresh()})}else retomar();
+if(c1&&c1.totp&&viva!==s1){refresh();SonaDoisPassos.pedir(contaDe(s1),function(){try{sessionStorage.setItem("sonalab.viva",s1)}catch(e){}retomar()},function(){sair();p0=null;refresh()})}else retomar();
 })();
 </script>
 <script>if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)&&(function(){try{return localStorage.getItem("sonalab.offline")!=="0"}catch(e){return true}})())window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})});
@@ -7174,6 +7174,9 @@ html body #elim #elTxtW::before{content:"Atenção: eliminar não tem volta.";di
 html body #elim #elOk{background:linear-gradient(#FFDF75,#F2A91C)!important;color:#3D1D05!important;opacity:1!important}
 html body #elim:has(.opt[data-k=perm][aria-checked=true]) #elOk{background:#B3261E!important;color:#fff!important}
 html body #elim #elOk:disabled{background:#E6DCC6!important;color:#6F6450!important}
+</style>
+<style>/* limite de deslize nas camadas */
+#com,#perfil,#notif,#psheet,.ent,#pf,#elim,#pl,#esd,#cs,#c3,#interd,#txP,#avTela,#mdTela,#apOv,.dp-fundo,#idSheet,#pfSh{overscroll-behavior:contain}
 </style>
 </body>
 </html>
